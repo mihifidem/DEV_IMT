@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | IntimaMind{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+    <button id="sidebarToggle" aria-label="Abrir/cerrar menú" style="position:absolute;left:10px;top:18px;z-index:2100;background:#fff;border-radius:50%;border:1px solid #eee;width:44px;height:44px;box-shadow:0 2px 8px rgba(0,0,0,0.07);font-size:1.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;">
+        <span id="sidebarToggleIcon">☰</span>
+    </button>
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+        <h2>IntimaMind</h2>
+        <nav>
+            <a href="#">Resumen</a>
+            <a href="#">Entrenamientos</a>
+            <a href="#">Sesiones</a>
+            <a href="#">Pedidos</a>
+            <a href="/accounts/logout/">Cerrar sesión</a>
+        </nav>
+    </aside>
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h1>Bienvenido, {{ request.user.username }}</h1>
+            <p>Tu progreso y actividad reciente</p>
+        </header>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>{{ trainings.count }}</h3>
+                <p>Entrenamientos activos</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ sessions.count }}</h3>
+                <p>Sesiones reservadas</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ orders.count }}</h3>
+                <p>Pedidos realizados</p>
+            </div>
+
+        </section>
+
+        <section class="training-section">
+    <h2>Mis Entrenamientos</h2>
+
+    {% for ut in user_trainings %}
+        <div class="training-card">
+            <h3>{{ ut.training.title }}</h3>
+
+            {% for module in ut.training.modules.all %}
+                <div class="module-block">
+                    <strong>{{ module.title }}</strong>
+
+                    {% for lesson in module.lessons.all %}
+                        <div class="lesson-item">
+                            {{ lesson.title }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+        </div>
+    {% empty %}
+        <p>No tienes entrenamientos activos.</p>
+    {% endfor %}
+</section>
+
+
+        <section class="activity-section">
+            <h2>Actividad reciente</h2>
+
+            {% for session in sessions|slice:":3" %}
+                <div class="activity-item">
+                    Sesión {{ session.session_type }} - {{ session.scheduled_date }}
+                </div>
+            {% empty %}
+                <p>No hay actividad reciente.</p>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

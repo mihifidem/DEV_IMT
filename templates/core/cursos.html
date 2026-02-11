@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Cursos | IntimaMind{% endblock %}
+
+{% block content %}
+<section class="hero fade-in" style="background: linear-gradient(120deg, #e3eeff 0%, #f3e7e9 100%); padding: 80px 20px 40px 20px; border-radius: 0 0 32px 32px; box-shadow: 0 6px 32px rgba(0,0,0,0.04);">
+    <h1 style="font-size: 2.3rem; font-family: var(--font-heading); margin-bottom: 18px; color: #111;">Nuestros Cursos</h1>
+    <p style="font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto 18px auto;">Formaciones online para el bienestar sexual y de pareja, con acceso a materiales exclusivos y acompañamiento profesional.</p>
+</section>
+
+<section class="pricing-grid fade-in" style="margin-top: 40px;">
+    <div class="pricing-card">
+        <h3>Control de la Erección</h3>
+        <p class="price">199€</p>
+        <ul>
+            <li>Programa estructurado</li>
+            <li>Material PDF y multimedia</li>
+            <li>Acceso inmediato</li>
+        </ul>
+        <a href="/accounts/login/" class="btn-outline">Más información</a>
+    </div>
+    <div class="pricing-card featured">
+        <h3>Gestión de la Eyaculación</h3>
+        <p class="price">250€</p>
+        <ul>
+            <li>Incluye soporte por email</li>
+            <li>Ejercicios prácticos</li>
+            <li>Seguimiento personalizado</li>
+        </ul>
+        <a href="/accounts/login/" class="btn-primary">Más información</a>
+    </div>
+    <div class="pricing-card">
+        <h3>Recupera el Deseo</h3>
+        <p class="price">299€</p>
+        <ul>
+            <li>Reeducación sexo-afectiva</li>
+            <li>Material audiovisual</li>
+            <li>Supervisión clínica</li>
+        </ul>
+        <a href="/accounts/login/" class="btn-outline">Más información</a>
+    </div>
+    <div class="pricing-card">
+        <h3>Terapia de Pareja</h3>
+        <p class="price">350€</p>
+        <ul>
+            <li>Intervención profesional</li>
+            <li>Sesiones en pareja</li>
+            <li>Material exclusivo</li>
+        </ul>
+        <a href="/accounts/login/" class="btn-outline">Más información</a>
+    </div>
+</section>
+
+<section class="cta fade-in" style="margin-top: 60px;">
+    <h2>¿Quieres más información?</h2>
+    <a href="/accounts/login/" class="btn-primary">Contactar</a>
+</section>
+{% endblock %}

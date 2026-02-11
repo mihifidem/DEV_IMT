@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Sobre mí | IntimaMind{% endblock %}
+{% block content %}
+<section class="sobre-mi-section">
+    <div class="sobre-mi-container">
+        <h1>Sobre mí</h1>
+        <div class="sobre-mi-content">
+            <img src="/media/32.jpg" alt="Foto profesional" class="sobre-mi-foto">
+            <div>
+                <h2>Lydia</h2>
+                <p>
+                    Soy sexóloga y terapeuta con más de 10 años de experiencia ayudando a personas y parejas a mejorar su bienestar sexual y emocional. Mi enfoque es profesional, cercano y basado en la evidencia científica.
+                </p>
+                <p>
+                    He acompañado a cientos de personas en procesos de autoconocimiento, superación de dificultades sexuales y crecimiento personal. Mi misión es ofrecerte un espacio seguro, confidencial y sin juicios para que puedas avanzar a tu ritmo.
+                </p>
+                <ul>
+                    <li>Licenciadaen Psicología</li>
+                    <li>Máster en Sexología Clínica</li>
+                    <li>Especialista en terapia de pareja</li>
+                    <li>Miembro de la Asociación Española de Sexología</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+.sobre-mi-section {
+    padding: 48px 0 64px 0;
+    background: var(--color-bg);
+}
+.sobre-mi-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    padding: 40px 32px;
+}
+.sobre-mi-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+.sobre-mi-foto {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    margin-bottom: 18px;
+}
+.sobre-mi-content > div {
+    flex: 1;
+    min-width: 240px;
+}
+.sobre-mi-content h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+.sobre-mi-content ul {
+    margin-top: 18px;
+    padding-left: 18px;
+}
+.sobre-mi-content li {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+@media (max-width: 700px) {
+    .sobre-mi-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+    .sobre-mi-container {
+        padding: 18px 6px;
+    }
+}
+</style>
+{% endblock %}

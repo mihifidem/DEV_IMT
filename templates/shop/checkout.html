@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Checkout | IntimaMind{% endblock %}
+{% block content %}
+<div class="checkout-container">
+    <h1>Finalizar compra</h1>
+    {% if items %}
+    <ul>
+        {% for item in items %}
+        <li>{{ item.product.name }} x{{ item.quantity }} - {{ item.product.price }} €</li>
+        {% endfor %}
+    </ul>
+    <button class="checkout-btn">Confirmar pedido</button>
+    {% else %}
+    <p>No hay productos en el carrito.</p>
+    {% endif %}
+</div>
+<style>
+.checkout-container { max-width: 700px; margin: 0 auto; padding: 32px 0; }
+.checkout-btn { background: #e63946; color: #fff; border: none; border-radius: 8px; padding: 12px 32px; font-size: 1.1rem; cursor: pointer; margin-top: 24px; }
+.checkout-btn:hover { background: #a61c2a; }
+</style>
+{% endblock %}

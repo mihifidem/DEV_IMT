@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Tienda | IntimaMind{% endblock %}
+{% block content %}
+<div class="eshop-container">
+    <h1 class="eshop-title">Tienda de Productos</h1>
+    <div class="eshop-grid">
+        {% for product in products %}
+        <div class="eshop-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="" class="eshop-img" />
+            {% else %}
+                <img src="https://via.placeholder.com/320x200?text=Producto" alt="Imagen comodín" class="eshop-img" />
+            {% endif %}
+            <div class="eshop-card-content">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <div class="eshop-price">{{ product.price }} €</div>
+                <form action="/shop/add/{{ product.id }}/" method="post" class="eshop-add-form">
+                    {% csrf_token %}
+                    <button  class="eshop-buy-btn" type="submit">Añadir al carrito</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <div>No hay productos disponibles.</div>
+        {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+        <a href="/shop/cart/" class="eshop-buy-btn" style="background:#111;">Ver carrito</a>
+    </div>
+</div>
+<style>
+.eshop-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 0;
+}
+.eshop-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    margin-bottom: 32px;
+    text-align: center;
+}
+.eshop-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+}
+/* Card simple styles */
+.eshop-card {
+    width: 320px;
+    min-height: 420px;
+    background: var(--color-surface);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 32px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    overflow: hidden;
+}
+.eshop-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-8px) scale(1.03);
+}
+.eshop-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    background: #f5f5f5;
+}
+<style>
+.eshop-card-front, .eshop-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px 40px 32px;
+    overflow: hidden;
+    word-break: break-word;
+    text-align: center;
+}
+.eshop-card-front {
+    z-index: 2;
+}
+.eshop-card-back {
+    background: var(--color-surface);
+    transform: rotateY(180deg);
+    overflow: hidden;
+    z-index: 3;
+}
+.eshop-card-front h2 {
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    padding: 12px 18px 12px 18px;
+    box-sizing: border-box;
+}
+.eshop-card-front p {
+    font-size: 1rem;
+    margin-bottom: 16px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    padding: 12px 18px 12px 18px;
+    box-sizing: border-box;
+}
+
+.eshop-price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #e63946;
+    margin: 18px 0;
+}
+.eshop-buy-btn {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.eshop-buy-btn:hover {
+    background: #a61c2a;
+}
+@media (max-width: 800px) {
+    .eshop-grid {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .eshop-card {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto 24px auto;
+    }
+    .eshop-img {
+        height: 180px;
+    }
+}
+
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Activar flip en móvil (touch)
+    document.querySelectorAll('.eshop-card-flip').forEach(function(card) {
+        card.addEventListener('touchstart', function() {
+            card.classList.toggle('flipped');
+        });
+    });
+});
+</script>
+
+{% endblock %}

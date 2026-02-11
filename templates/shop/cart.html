@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Carrito | IntimaMind{% endblock %}
+{% block content %}
+<div class="cart-container">
+    <h1>Carrito de compras</h1>
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.product.price }} €</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/shop/checkout/" class="checkout-btn">Finalizar compra</a>
+    {% else %}
+    <p>Tu carrito está vacío.</p>
+    {% endif %}
+</div>
+<style>
+.cart-container { max-width: 900px; margin: 0 auto; padding: 32px 0; }
+.cart-table { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+.cart-table th, .cart-table td { padding: 12px 18px; border-bottom: 1px solid #eee; text-align: left; }
+.checkout-btn { background: #e63946; color: #fff; border: none; border-radius: 8px; padding: 12px 32px; font-size: 1.1rem; cursor: pointer; text-decoration: none; }
+.checkout-btn:hover { background: #a61c2a; }
+</style>
+{% endblock %}

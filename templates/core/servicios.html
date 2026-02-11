@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Servicios | IntimaMind{% endblock %}
+
+{% block content %}
+<section class="hero fade-in" style="background: linear-gradient(120deg, #e3eeff 0%, #f3e7e9 100%); padding: 80px 20px 40px 20px; border-radius: 0 0 32px 32px; box-shadow: 0 6px 32px rgba(0,0,0,0.04);">
+    <h1 style="font-size: 2.3rem; font-family: var(--font-heading); margin-bottom: 18px; color: #111;">Nuestros Servicios</h1>
+    <p style="font-size: 1.1rem; color: #555; max-width: 600px; margin: 0 auto 18px auto;">Acompañamiento profesional, entrenamientos y consultas personalizadas para tu bienestar sexual y de pareja.</p>
+</section>
+
+<section class="grid fade-in" style="margin-top: 40px;">
+    <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-soft); padding: 32px 24px; min-width: 220px;">
+        <h3 style="font-weight:bold;">Entrenamientos Online</h3>
+        <p style="font-weight:normal;">Programas estructurados para disfunción eréctil, eyaculación precoz, bajo deseo y pareja. Material multimedia y ejercicios prácticos.</p>
+    </div>
+    <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-soft); padding: 32px 24px; min-width: 220px;">
+        <h3 style="font-weight:bold;">Consultas Individuales</h3>
+        <p style="font-weight:normal;">Sesiones privadas con especialistas acreditados. Diagnóstico, seguimiento y acompañamiento personalizado.</p>
+    </div>
+    <div style="background: #fff; border-radius: 16px; box-shadow: var(--shadow-soft); padding: 32px 24px; min-width: 220px;">
+        <h3 style="font-weight:bold;">Terapia de Pareja</h3>
+        <p style="font-weight:normal;">Intervención profesional para mejorar la comunicación, la intimidad y la satisfacción en la relación de pareja.</p>
+    </div>
+</section>
+
+<section class="cta fade-in" style="margin-top: 60px;">
+    <h2>¿Listo para empezar?</h2>
+    <a href="/accounts/login/" class="btn-primary">Solicitar información</a>
+</section>
+{% endblock %}
